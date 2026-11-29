@@ -130,13 +130,16 @@ if (typeof document !== 'undefined') {
     }
 
     function mixColors() {
+      const error = validateInputs(
+        paint1Hex.value,
+        paint2Hex.value,
+        paint1Percent.value,
+        paint2Percent.value,
+      );
+      if (error) return;
+
       const rgb1 = hexToRgb(paint1Hex.value.trim());
       const rgb2 = hexToRgb(paint2Hex.value.trim());
-
-      if (!rgb1 || !rgb2) {
-        return;
-      }
-
       const t = Number(paint2Percent.value) / 100;
       const hex = rgbStringToHex(mixbox.lerp(rgb1, rgb2, t));
 
@@ -154,22 +157,21 @@ if (typeof document !== 'undefined') {
       const hex2 = paint2Hex.value.trim();
 
       if (isValidHex(hex1)) {
-        // Display the selected color.
-        paint1Preview.style.backgroundColor = isValidHex(hex1) ? hex1 : '#FFFFFF';
-
-        // Synchronize the visual color picker.
+        // Displays the selected color
+        paint1Preview.style.backgroundColor = hex1;
         paint1Picker.value = expandHex(hex1).toUpperCase();
-        mixColors();
+      } else {
+        paint1Preview.style.backgroundColor = '';
       }
 
       if (isValidHex(hex2)) {
-        // Display the selected color.
-        paint2Preview.style.backgroundColor = isValidHex(hex2) ? hex2 : '#FFFFFF';
-
-        // Synchronize the visual color picker.
+        paint2Preview.style.backgroundColor = hex2;
         paint2Picker.value = expandHex(hex2).toUpperCase();
-        mixColors();
+      } else {
+        paint2Preview.style.backgroundColor = '';
       }
+
+      mixColors();
       showValidation();
     }
 
