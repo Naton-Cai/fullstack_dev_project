@@ -99,6 +99,20 @@ if (typeof document !== 'undefined') {
     const paint1Percent = document.getElementById('paint1Percent');
     const paint2Percent = document.getElementById('paint2Percent');
 
+    const paint1Select = document.getElementById('paint1Select');
+    const paint1CollectionMode = document.getElementById('paint1CollectionMode');
+    const paint1CustomFields = document.getElementById('paint1CustomFields');
+    const paint1CustomButton = document.getElementById('paint1CustomButton');
+    const paint1CollectionButton = document.getElementById('paint1CollectionButton');
+    const paint1CustomName = document.getElementById('paint1CustomName');
+
+    const paint2Select = document.getElementById('paint2Select');
+    const paint2CollectionMode = document.getElementById('paint2CollectionMode');
+    const paint2CustomFields = document.getElementById('paint2CustomFields');
+    const paint2CustomButton = document.getElementById('paint2CustomButton');
+    const paint2CollectionButton = document.getElementById('paint2CollectionButton');
+    const paint2CustomName = document.getElementById('paint2CustomName');
+
     const mixRatio = document.getElementById('mixRatio');
     const percentageError = document.getElementById('percentageError');
 
@@ -232,6 +246,85 @@ if (typeof document !== 'undefined') {
       elements.paint2Name.value = name2;
       elements.paint2Hex.value = hex2;
       elements.paint2Percent.value = paint2Percent.value;
+    });
+
+    // Copy the selected collection paint's name and hex into Paint's fields.
+    function applyPaint1Selection() {
+      // No collection paint is selected, so clear the stored component name.
+      if (!paint1Select.value) {
+        paint1Name.value = '';
+        return;
+      }
+
+      // Read the name and hex stored on the selected option by the Pug view.
+      const selectedOption = paint1Select.selectedOptions[0];
+
+      paint1Name.value = selectedOption.dataset.name;
+      paint1Hex.value = selectedOption.dataset.hex;
+      updatePreview();
+    }
+
+    function applyPaint2Selection() {
+      // No collection paint is selected, so clear the stored component name.
+      if (!paint2Select.value) {
+        paint2Name.value = '';
+        return;
+      }
+
+      // Read the name and hex stored on the selected option by the Pug view.
+      const selectOption = paint2Select.selectedOptions[0];
+
+      paint2Name.value = selectOption.dataset.name;
+      paint2Hex.value = selectOption.dataset.hex;
+      updatePreview();
+    }
+
+    // Update Paint whenever the user chooses a different collection paint.
+    paint1Select.addEventListener('change', applyPaint1Selection);
+    paint2Select.addEventListener('change', applyPaint2Selection);
+
+    // Show the custom name field and start with the current Paint name.
+    paint1CustomButton.addEventListener('click', () => {
+      // Start with the selected collection paint's name, if there is one.
+      paint1CustomName.value = paint1Name.value;
+
+      paint1CollectionMode.classList.add('d-none');
+      paint1CustomFields.classList.remove('d-none');
+      paint1CustomName.focus();
+    });
+
+    paint2CustomButton.addEventListener('click', () => {
+      // Start with the selected collection paint's name, if there is one.
+      paint2CustomName.value = paint2Name.value;
+
+      paint2CollectionMode.classList.add('d-none');
+      paint2CustomFields.classList.remove('d-none');
+      paint2CustomName.focus();
+    });
+
+    paint1CustomName.addEventListener('input', () => {
+      paint1Name.value = paint1CustomName.value.trim();
+    });
+
+    paint2CustomName.addEventListener('input', () => {
+      paint2Name.value = paint2CustomName.value.trim();
+    });
+
+    // Return to collection mode and reapply the selected paint, if there is one.
+    paint1CollectionButton.addEventListener('click', () => {
+      paint1CustomFields.classList.add('d-none');
+      paint1CollectionMode.classList.remove('d-none');
+
+      // Restore the selected collection paint's name and hex, if selected.
+      applyPaint1Selection();
+    });
+
+    paint2CollectionButton.addEventListener('click', () => {
+      paint2CustomFields.classList.add('d-none');
+      paint2CollectionMode.classList.remove('d-none');
+
+      // Restore the selected collection paint's name and hex, if selected.
+      applyPaint2Selection();
     });
 
     // Update previews when hex values change.

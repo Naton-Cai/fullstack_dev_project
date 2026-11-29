@@ -16,9 +16,7 @@ router.get('/paints/add', paintController.paint_create_get);
 router.post('/paints/add', paintController.paint_create_post);
 
 // GET: Display the Mixer page.
-router.get('/paints/mixer', (req, res) => {
-  res.render('mixer', { title: 'Paint Mixer' });
-});
+router.get('/paints/mixer', paintController.paint_mixer);
 
 router.post('/paints/mixer', paintController.paint_create_post);
 
