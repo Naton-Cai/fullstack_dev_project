@@ -37,6 +37,7 @@ function validateInputs(hex1, hex2, percent1, percent2) {
 
 function hexToRgb(hex) {
   // Remove leading '#' if present
+  const WHITE = 'rgb(255, 255, 255)';
   let cleanHex = hex.replace(/^#/, '');
 
   // Expand 3-digit shorthand (e.g., "03F" -> "0033FF")
@@ -49,8 +50,9 @@ function hexToRgb(hex) {
 
   // validate 6-character hex format
   if (!/^[0-9a-fA-F]{6}$/.test(cleanHex)) {
-    return null;
+    return WHITE;
   }
+
 
   // Parse each color channel from base-16 to base-10
   const r = parseInt(cleanHex.slice(0, 2), 16);
@@ -346,5 +348,6 @@ if (typeof module !== 'undefined' && module.exports) {
     isValidHex,
     isValidPercentage,
     validateInputs,
+    hexToRgb,
   };
 }
