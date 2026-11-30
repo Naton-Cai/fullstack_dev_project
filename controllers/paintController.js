@@ -60,6 +60,12 @@ exports.paint_detail = async (req, res, next) => {
   }
 };
 
+// display mixer page from on GET
+exports.paint_mixer = async (req, res) => {
+  const paints = await Paint.find().sort({ name: 1 }).exec();
+  res.render('mixer', { title: 'Paint Mixer', paints });
+};
+
 // display Paint create form on GET.
 exports.paint_create_get = (req, res) => {
   res.render('paint_form', { title: 'Create Paint' });
