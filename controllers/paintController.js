@@ -34,6 +34,32 @@ exports.paint_list = async (req, res) => {
   });
 };
 
+// display paint detail
+exports.paint_detail = async (req, res, next) => {
+  if (isObjectIdOrHexString(req.params.id) === false) {
+    res.status(400).send('Invalid paint ID');
+    return;
+  }
+
+  const paintId = req.params.id;
+
+  try {
+    const paint = await Paint.findById(paintId).exec();
+
+    if (paint === null) {
+      res.status(404).send('Paint not found.');
+      return;
+    }
+
+    res.render('paint_detail', {
+      title: 'Paint Detail',
+      paint,
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
 // display Paint create form on GET.
 exports.paint_create_get = (req, res) => {
   res.render('paint_form', { title: 'Create Paint' });
@@ -53,6 +79,11 @@ exports.paint_create_post = [
   body('description').trim().escape(),
 
   // Recipe fields are optional. Empty form inputs are treated as "not provided".
+  body('paint1Name')
+    .optional({ values: 'falsy' })
+    .trim()
+    .isLength({ min: 1 })
+    .escape(),
   body('paint1Hex')
     .optional({ values: 'falsy' })
     .trim()
@@ -63,6 +94,11 @@ exports.paint_create_post = [
     .isFloat({ min: 0, max: 100 })
     .withMessage('Paint 1 percent must be a number from 0 to 100.')
     .toFloat(),
+  body('paint2Name')
+    .optional({ values: 'falsy' })
+    .trim()
+    .isLength({ min: 1 })
+    .escape(),
   body('paint2Hex')
     .optional({ values: 'falsy' })
     .trim()
@@ -95,8 +131,10 @@ exports.paint_create_post = [
       name,
       hexValue,
       description,
+      paint1Name,
       paint1Hex,
       paint1Percent,
+      paint2Name,
       paint2Hex,
       paint2Percent,
     } = req.body;
@@ -104,8 +142,10 @@ exports.paint_create_post = [
     // only include recipe fields the user actually filled in.
     const recipe = Object.fromEntries(
       Object.entries({
+        paint1Name,
         paint1Hex,
         paint1Percent,
+        paint2Name,
         paint2Hex,
         paint2Percent,
       }).filter(([, v]) => v !== '' && v != null),
@@ -133,7 +173,7 @@ exports.paint_create_post = [
     try {
       await paint.save();
       // redirect the main index
-      res.redirect('/');
+      res.redirect('/paints');
     } catch (err) {
       // Safety net: the schema's own validation failed.
       if (err.name === 'ValidationError') {
@@ -161,7 +201,7 @@ exports.paint_delete_get = async (req, res) => {
 
   if (paint === null) {
     // no results, redirect to the main collection page.
-    res.redirect('/');
+    res.redirect('/paints');
     return;
   }
 
@@ -183,11 +223,11 @@ exports.paint_delete_post = async (req, res) => {
 
   if (paint === null) {
     // no results, redirect to the main collection page.
-    res.redirect('/');
+    res.redirect('/paints');
     return;
   }
 
   // Delete object and redirect to the collection.
   await Paint.findByIdAndDelete(req.params.id);
-  res.redirect('/');
+  res.redirect('/paints');
 };
