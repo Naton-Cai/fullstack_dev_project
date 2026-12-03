@@ -53,7 +53,6 @@ function hexToRgb(hex) {
     return WHITE;
   }
 
-
   // Parse each color channel from base-16 to base-10
   const r = parseInt(cleanHex.slice(0, 2), 16);
   const g = parseInt(cleanHex.slice(2, 4), 16);

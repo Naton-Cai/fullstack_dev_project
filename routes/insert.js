@@ -11,7 +11,7 @@ router.get('/', paintController.paint_create_get);
 router.post(
   '/',
   (req, res, next) => {
-    console.log('testinsert hit:', req.body);
+    console.log('insert hit:', req.body);
     next();
   },
   paintController.paint_create_post,

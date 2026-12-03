@@ -49,4 +49,22 @@ describe('paint_create_post', () => {
     expect(res.headers.location).toBe('/paints');
     expect(saveSpy).toHaveBeenCalledTimes(1);
   });
+
+  it('saves a valid paint with recipe and redirects', async () => {
+    const res = await request(app).post('/paint/create').type('form').send({
+      name: 'Sunset Orange',
+      hexValue: '#ff8800',
+      description: 'A warm orange',
+      paint1Name: 'red',
+      paint1Hex: '#ff0000',
+      paint1Percent: 50,
+      paint2Name: 'yellow',
+      paint2Hex: '#ffff00',
+      paint2Percent: 50,
+    });
+
+    expect(res.status).toBe(302);
+    expect(res.headers.location).toBe('/paints');
+    expect(saveSpy).toHaveBeenCalledTimes(1);
+  });
 });
