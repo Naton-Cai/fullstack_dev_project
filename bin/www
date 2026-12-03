@@ -11,7 +11,7 @@ const http = require('http');
 const mongoose = require('mongoose');
 const app = require('../app');
 
-const mongoDB = process.env.MONGODB;
+const mongoDB = process.env.MONGODB_URI;
 const server = http.createServer(app);
 
 /**
