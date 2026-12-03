@@ -1,4 +1,4 @@
-// generate Claude to quickly test the MongoDB connection
+// generate from Claude for the MongoDB connection
 const express = require('express');
 const paintController = require('../controllers/paintController');
 
