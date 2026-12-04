@@ -82,7 +82,7 @@ exports.paint_create_post = [
     .trim()
     .matches(HEX_REGEX)
     .withMessage('Hex value must look like #RGB or #RRGGBB.'),
-  body('description').trim().escape(),
+  body('description').trim(),
 
   // Recipe fields are optional. Empty form inputs are treated as "not provided".
   body('paint1Name')
