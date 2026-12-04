@@ -10,6 +10,17 @@ const insertRouter = require('./routes/insert');
 
 const app = express();
 
+const dbConnect = require('./db');
+
+app.use(async (req, res, next) => {
+  try {
+    await dbConnect();
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
+
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'pug');
